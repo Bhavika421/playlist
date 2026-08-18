@@ -1,0 +1,4 @@
+"use client";
+import {useEffect,useState} from "react";
+function formatIndiaTime(date:Date){return new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"2-digit",hour12:true}).format(date)}
+export default function Clock(){const[time,setTime]=useState("");useEffect(()=>{const update=()=>setTime(formatIndiaTime(new Date()));update();const id=window.setInterval(update,1000);return()=>window.clearInterval(id)},[]);const m=time.match(/^(.+):(\d{2})\s(.+)$/);const h=m?.[1]??"--",min=m?.[2]??"--",ampm=m?.[3]??"";return <div className="flex items-center gap-2 text-[9px] uppercase tracking-[.2em] text-white/75 drop-shadow-[0_1px_8px_rgba(0,0,0,.65)]"><span className="size-1.5 rounded-full bg-[var(--color-warm)] shadow-[0_0_12px_rgba(233,167,92,.9)]"/><span className="tabular-nums">{h}<span className="clock-colon mx-px">:</span>{min}</span><span className="text-white/45">{ampm}</span><span className="text-white/35">IST</span></div>}

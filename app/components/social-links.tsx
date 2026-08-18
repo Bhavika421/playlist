@@ -1,0 +1,1 @@
+export default function SocialLinks(){return <nav className="flex items-center gap-4" aria-label="External links"><a href="https://open.spotify.com/" target="_blank" rel="noreferrer" className="text-[9px] uppercase tracking-[.2em] text-white/55 drop-shadow-[0_1px_8px_rgba(0,0,0,.65)] transition hover:text-white">Spotify</a></nav>}
